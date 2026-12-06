@@ -9,270 +9,313 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --green:#0c3b2e; --green-deep:#07271e; --green2:#10503d; --green-soft:#155843;
-    --gold:#c9a227; --gold-light:#e8cd6a; --gold-pale:#f0e3b2;
-    --cream:#f7f3ea; --paper:#fffdf7; --ink:#1d2420; --mut:#5c665f;
-    --line:#e3ddcb; --shadow:0 18px 45px -18px rgba(7,39,30,.28);
-  }
+  :root{--green:#0c3b2e;--green-deep:#07271e;--gold:#c9a227;--gold-light:#e8cd6a;--cream:#f7f3ea;--paper:#fffdf7;--ink:#1d2420;--mut:#5c665f;--line:#ddd5bd}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
   h1,h2,h3,.serif{font-family:'Fraunces',Georgia,'Times New Roman',serif}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
   ::selection{background:var(--gold);color:var(--green-deep)}
+  .rule{height:1px;background:var(--ink);opacity:.85}
+  .rule.thin{opacity:.25}
 
-  /* ---------- woven thread texture ---------- */
-  .weave{position:relative}
-  .weave::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:
-      repeating-linear-gradient(0deg, rgba(201,162,39,.045) 0 1px, transparent 1px 7px),
-      repeating-linear-gradient(90deg, rgba(247,243,234,.05) 0 1px, transparent 1px 7px);}
+  /* ---------- masthead ---------- */
+  .mast{border-bottom:3px double var(--ink);padding:18px 0 14px}
+  .mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .mast .side{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--mut);font-weight:500}
+  .wordmark{font-family:'Fraunces',Georgia,serif;font-size:30px;letter-spacing:9px;text-transform:uppercase;color:var(--green);text-align:center}
+  .wordmark b{color:var(--gold);font-weight:500}
+  nav{display:flex;gap:30px;justify-content:center;padding:11px 0;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+  nav a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:500}
+  nav a:hover{color:var(--gold)}
+  @media(max-width:760px){.mast .side{display:none}.mast .wrap{justify-content:center}nav{gap:18px}nav a{font-size:11px;letter-spacing:1.8px}}
 
-  /* ---------- top bar ---------- */
-  .topbar{position:absolute;top:0;left:0;right:0;z-index:5}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
-  .logo{font-family:'Fraunces',Georgia,serif;font-size:17px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);text-decoration:none}
-  .logo span{color:var(--cream)}
-  nav{display:flex;gap:34px}
-  nav a{color:#cfdccf;text-decoration:none;font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:400;transition:color .25s}
-  nav a:hover{color:var(--gold-light)}
-  @media(max-width:720px){nav{display:none}}
+  /* ---------- cover hero ---------- */
+  .cover{padding:44px 0 0}
+  .cover-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--mut);font-weight:500;padding-bottom:14px}
+  .cover-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:stretch}
+  @media(max-width:900px){.cover-grid{grid-template-columns:1fr}}
+  .cover-photo{position:relative;min-height:560px}
+  @media(max-width:900px){.cover-photo{min-height:420px}}
+  .cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .cover-photo figcaption{position:absolute;left:0;bottom:-26px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}
+  .cover-text{display:flex;flex-direction:column;justify-content:center;padding:10px 0 30px}
+  .kicker{font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font-size:clamp(42px,5.4vw,68px);line-height:1.04;font-weight:400;margin:20px 0 22px;color:var(--green)}
+  h1 em{font-style:italic;font-weight:300;color:var(--gold)}
+  .standfirst{font-size:19px;line-height:1.65;color:#39423c;max-width:520px}
+  .byline{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut)}
+  .cta-row{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .cta{background:var(--green);color:var(--cream);padding:16px 34px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.4px;border:1px solid var(--green)}
+  .cta:hover{background:var(--green-deep)}
+  .cta-note{font-size:13.5px;color:var(--mut);font-style:italic;font-family:'Fraunces',Georgia,serif}
 
-  /* ---------- hero ---------- */
-  header{position:relative;overflow:hidden;color:var(--cream);
-    background:
-      radial-gradient(900px 480px at 85% -10%, rgba(201,162,39,.22), transparent 60%),
-      radial-gradient(700px 500px at -10% 110%, rgba(21,88,67,.55), transparent 60%),
-      linear-gradient(160deg, var(--green2) 0%, var(--green) 45%, var(--green-deep) 100%);
-    padding:150px 0 0}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-bottom:84px}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding-bottom:64px}}
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);font-weight:500}
-  .eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
-  h1{font-size:clamp(38px,5.2vw,58px);line-height:1.12;margin:22px 0 20px;font-weight:400;letter-spacing:.2px}
-  h1 em{color:var(--gold-light);font-style:italic;font-weight:300}
-  .hero-sub{max-width:560px;color:#d8e2da;font-size:18px;line-height:1.7}
-  .cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:34px}
-  .cta{display:inline-block;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--green-deep);padding:15px 32px;border-radius:2px;text-decoration:none;font-size:15.5px;font-weight:600;letter-spacing:.4px;box-shadow:0 12px 28px -10px rgba(201,162,39,.55);transition:transform .25s, box-shadow .25s}
-  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(201,162,39,.65)}
-  .cta-note{font-size:13.5px;color:#a9bca9;letter-spacing:.3px}
-
-  /* moodboard composition (pure CSS/SVG) */
-  .board{position:relative;height:430px}
-  @media(max-width:900px){.board{height:380px;max-width:480px}}
-  .bcard{position:absolute;background:var(--paper);border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.5);padding:16px;color:var(--ink)}
-  .bcard .cap{font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:10px}
-  .board-main{top:6px;left:8px;width:250px;transform:rotate(-3deg)}
-  .silhouette{display:block;width:100%;height:auto}
-  .board-palette{top:36px;right:0;width:196px;transform:rotate(2.5deg)}
-  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .sw{height:34px;border-radius:2px}
-  .board-lines{bottom:0;left:44px;width:264px;transform:rotate(1.2deg)}
-  .lrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #ddd5bd;font-size:12px;color:var(--mut)}
-  .lrow:last-child{border-bottom:none}
-  .lrow b{color:var(--green);font-weight:600;font-size:12.5px}
-  .chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
-  .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);box-shadow:0 3px 6px rgba(0,0,0,.35);z-index:2}
-  .thread-svg{position:absolute;right:-30px;bottom:-16px;opacity:.5;pointer-events:none}
+  /* ---------- contents strip ---------- */
+  .contents{margin-top:84px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0}
+  .contents .wrap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .contents .lbl{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:8px}
+  .contents a{color:var(--ink);text-decoration:none;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px}
+  .contents a:hover{color:var(--gold)}
+  .contents .sep{color:var(--mut)}
 
   /* ---------- sections ---------- */
-  section{padding:92px 0 6px}
-  .sec-head{max-width:720px}
-  .sec-num{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .sec-num::after{content:"";flex:0 0 52px;height:1px;background:var(--gold)}
-  h2{font-size:clamp(30px,3.6vw,40px);color:var(--green);margin:14px 0 10px;font-weight:500;line-height:1.2}
-  .sub{color:var(--mut);font-size:17px;max-width:680px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
-  .card{position:relative;background:var(--paper);border:1px solid var(--line);padding:30px 28px 28px;overflow:hidden;transition:transform .3s, box-shadow .3s}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light),transparent)}
-  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-  .card .idx{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15px;color:var(--gold);display:block;margin-bottom:12px}
-  .card h3{color:var(--green2);font-size:21px;margin-bottom:8px;font-weight:500}
-  .card p{color:var(--mut);font-size:15.5px;line-height:1.65}
-  .dots{display:flex;gap:6px;margin-top:16px}
-  .dots i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+  section{padding:96px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:22px;border-bottom:1px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
+  .sec-head .no{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:20px;color:var(--gold)}
+  h2{font-size:clamp(30px,3.4vw,40px);font-weight:500;color:var(--green);line-height:1.2}
+  .sec-head p{margin-left:auto;max-width:380px;font-size:15px;color:var(--mut)}
+  @media(max-width:760px){.sec-head p{margin-left:0}}
+  .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 34px;margin-top:44px}
+  @media(max-width:900px){.figs{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.figs{grid-template-columns:1fr}}
+  figure img{width:100%;height:230px;object-fit:cover;display:block}
+  figcaption{margin-top:12px}
+  figcaption .figno{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  figcaption h3{font-size:20px;font-weight:500;color:var(--green);margin:5px 0 6px}
+  figcaption p{font-size:14.5px;color:var(--mut);line-height:1.6}
 
-  /* departments */
-  .dept .card{text-align:left}
-  .dept-mark{width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--green2)}
+  /* ---------- editor's note ---------- */
+  .note{margin-top:96px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:54px 0;text-align:center}
+  .note .lbl{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .note blockquote{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:400;font-style:italic;line-height:1.4;color:var(--green);max-width:760px;margin:18px auto 0}
+  .note .sig{margin-top:18px;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
 
-  /* steps */
-  .band{margin-top:92px;background:linear-gradient(160deg,var(--green2),var(--green) 55%,var(--green-deep));color:var(--cream);padding:84px 0 88px;position:relative;overflow:hidden}
-  .band h2{color:var(--cream)}
-  .band .sec-num{color:var(--gold-light)}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:48px;position:relative}
-  .steps::before{content:"";position:absolute;top:27px;left:4%;right:4%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.55),rgba(201,162,39,.55),transparent)}
-  @media(max-width:760px){.steps::before{display:none}}
-  .step{padding:0 22px;position:relative}
-  .step b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-style:italic;color:var(--gold-light);font-size:30px;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border:1px solid rgba(201,162,39,.6);border-radius:50%;background:var(--green);margin-bottom:18px;position:relative;z-index:1}
-  .step p{color:#d8e2da;font-size:15.5px;line-height:1.65}
+  /* ---------- departments ---------- */
+  .depts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+  @media(max-width:900px){.depts{grid-template-columns:1fr}}
+  .dept figure img{height:300px}
+  .dept .d-no{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--gold);font-size:16px}
+  .dept h3{font-size:25px;font-weight:500;color:var(--green);margin:6px 0 8px}
+  .dept p{font-size:15px;color:var(--mut);line-height:1.65}
 
-  /* pilot */
-  .price{position:relative;background:var(--paper);border:1px solid var(--line);padding:14px;margin-top:40px}
-  .price-inner{border:1px solid rgba(201,162,39,.55);padding:46px 30px 42px;text-align:center}
-  .price .lbl{font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .price .amt{font-family:'Fraunces',Georgia,serif;font-size:clamp(40px,5vw,54px);color:var(--green);margin:12px 0 6px;font-weight:500}
-  .price .per{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-  .price p{color:var(--mut);max-width:620px;margin:18px auto 0;font-size:16px;line-height:1.7}
-  .price p strong{color:var(--green2);font-weight:600}
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--ink)}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{padding:28px 26px 6px;border-left:1px solid var(--line)}
+  .step:first-child{border-left:none;padding-left:0}
+  @media(max-width:900px){.step{border-left:none;padding-left:0}}
+  .step b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-style:italic;color:var(--gold);font-size:32px;display:block;margin-bottom:10px}
+  .step h3{font-size:19px;font-weight:500;color:var(--green);margin-bottom:7px}
+  .step p{font-size:15px;color:var(--mut);line-height:1.65}
 
-  /* footer */
-  footer{margin-top:96px;background:linear-gradient(180deg,var(--green),var(--green-deep));color:#cfe0d4;padding:58px 0 46px;text-align:center;font-size:15px;position:relative;overflow:hidden}
-  footer .logo{font-size:15px}
-  footer .rule{width:52px;height:1px;background:var(--gold);margin:20px auto 0;opacity:.8}
-  footer p{margin-top:16px;line-height:1.75;color:#b9cfbc}
+  /* ---------- pilot ---------- */
+  .pilot{margin:96px 0 0;background:var(--green-deep);color:var(--cream);padding:78px 0}
+  .pilot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media(max-width:860px){.pilot .wrap{grid-template-columns:1fr}}
+  .pilot h2{color:var(--cream)}
+  .pilot .kicker{color:var(--gold-light)}
+  .pilot p{color:#cfddd2;font-size:16.5px;margin-top:16px;max-width:480px}
+  .pilot p strong{color:var(--gold-light);font-weight:600}
+  .pricebox{border:1px solid rgba(201,162,39,.6);padding:42px 36px;text-align:center}
+  .pricebox .lbl{font-size:11.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+  .pricebox .amt{font-family:'Fraunces',Georgia,serif;font-size:clamp(40px,4.6vw,54px);margin:12px 0 4px}
+  .pricebox .per{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:#a9bca9}
+  .pricebox .cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--green-deep);border:none}
+  .pricebox .cta:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
 
-  /* reveal */
-  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  /* ---------- faq ---------- */
+  .faq{margin-top:44px;border-top:1px solid var(--ink)}
+  .qa{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:30px}
+  @media(max-width:760px){.qa{grid-template-columns:1fr;gap:8px}}
+  .qa h3{font-size:20px;font-weight:500;color:var(--green);line-height:1.35}
+  .qa h3 .qno{font-style:italic;color:var(--gold);margin-right:10px}
+  .qa p{font-size:15.5px;color:var(--mut);line-height:1.7}
+  .qa p strong{color:var(--green);font-weight:600}
+
+  /* ---------- closing cta ---------- */
+  .closing{margin-top:96px;text-align:center;border-top:3px double var(--ink);padding:64px 0 10px}
+  .closing h2{font-size:clamp(30px,3.8vw,44px)}
+  .closing p{color:var(--mut);font-size:16.5px;max-width:560px;margin:14px auto 0}
+  .closing .cta-row{justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer{padding:56px 0 44px;text-align:center}
+  footer .wordmark{font-size:19px}
+  footer .rule{width:52px;margin:20px auto 0;background:var(--gold);opacity:1}
+  footer p{margin-top:16px;font-size:14.5px;color:var(--mut);line-height:1.75}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<div class="mast">
   <div class="wrap">
-    <a class="logo" href="#">Trend<span>Loom</span></a>
-    <nav>
-      <a href="#pack">Season Pack</a>
-      <a href="#departments">Departments</a>
-      <a href="#process">How It Works</a>
-      <a href="#pilot">Pilot</a>
-    </nav>
+    <div class="side">Dhaka · Est. with Radiant Sourcing</div>
+    <div class="wordmark">Trend<b>Loom</b></div>
+    <div class="side">Season Planning Service</div>
+  </div>
+</div>
+<nav>
+  <a href="#pack">The Season Pack</a><a href="#departments">Departments</a><a href="#process">How It Works</a><a href="#pilot">The Pilot</a><a href="#faq">Questions</a>
+</nav>
+
+<div class="cover wrap">
+  <div class="cover-meta"><span>Vol. 01 — SS27 High Summer</span><span>Next season, visualised &amp; costed</span></div>
+  <div class="cover-grid">
+    <figure class="cover-photo">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1100&auto=format&fit=crop" alt="Fashion editorial photograph">
+      <figcaption>Cover — the season, before it happens</figcaption>
+    </figure>
+    <div class="cover-text">
+      <span class="kicker">Season planning, woven in Dhaka</span>
+      <h1>Next season's <em>moodboard</em> &amp; costed catalogue — ready before your buying window opens.</h1>
+      <p class="standfirst">We study your brand, your range and the trends forming right now — then deliver a production-ready season pack, timed to your calendar, from Dhaka's garment heartland.</p>
+      <div class="cta-row">
+        <a class="cta" href="#pilot">Get a free 3-concept preview</a>
+        <span class="cta-note">Moodboard · Palette · Fabrics · Costed line sheet</span>
+      </div>
+      <div class="byline">By the TrendLoom studio · Radiant Sourcing Limited, Uttara, Dhaka</div>
+    </div>
   </div>
 </div>
 
-<header class="weave">
+<div class="contents">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">Season planning, woven in Dhaka</span>
-        <h1>Next season's <em>moodboard</em> and costed catalogue, ready before your buying window opens.</h1>
-        <p class="hero-sub">We study your brand, your range and the trends forming right now — then deliver a production-ready season pack, timed to your calendar, from Dhaka's garment heartland.</p>
-        <div class="cta-row">
-          <a class="cta" href="#pilot">Get a free 3-concept preview</a>
-          <span class="cta-note">Moodboard · Palette · Fabrics · Costed line sheet</span>
-        </div>
-      </div>
-      <div class="board" aria-hidden="true">
-        <div class="bcard board-main">
-          <span class="pin"></span>
-          <div class="cap">Moodboard</div>
-          <svg class="silhouette" viewBox="0 0 218 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dress silhouette sketch">
-            <rect x="0" y="0" width="218" height="190" fill="#f3edda"/>
-            <path d="M109 18 C96 30 92 44 95 58 L84 96 C80 112 76 138 74 168 L144 168 C142 138 138 112 134 96 L123 58 C126 44 122 30 109 18 Z" fill="none" stroke="#0c3b2e" stroke-width="2.4"/>
-            <path d="M95 58 C102 66 116 66 123 58" fill="none" stroke="#c9a227" stroke-width="2"/>
-            <path d="M88 118 C100 126 118 126 130 118" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-dasharray="4 4"/>
-            <circle cx="52" cy="42" r="13" fill="#c9a227" opacity=".28"/>
-            <circle cx="172" cy="150" r="18" fill="#10503d" opacity=".14"/>
-            <path d="M30 168 H188" stroke="#c9a227" stroke-width="1" opacity=".6"/>
-          </svg>
-        </div>
-        <div class="bcard board-palette">
-          <span class="pin"></span>
-          <div class="cap">Palette</div>
-          <div class="swatches">
-            <div class="sw" style="background:#0c3b2e"></div>
-            <div class="sw" style="background:#c9a227"></div>
-            <div class="sw" style="background:#7a9b76"></div>
-            <div class="sw" style="background:#e8cd6a"></div>
-            <div class="sw" style="background:#a4553f"></div>
-            <div class="sw" style="background:#33566e"></div>
-            <div class="sw" style="background:#e5d9bd"></div>
-            <div class="sw" style="background:#5c665f"></div>
-          </div>
-        </div>
-        <div class="bcard board-lines">
-          <span class="pin"></span>
-          <div class="cap">Line sheet</div>
-          <div class="lrow"><span><span class="chip" style="background:#0c3b2e"></span><b>TL-101</b> Woven dress</span><span>FOB · Retail</span></div>
-          <div class="lrow"><span><span class="chip" style="background:#c9a227"></span><b>TL-102</b> Knit top</span><span>3 colourways</span></div>
-          <div class="lrow"><span><span class="chip" style="background:#7a9b76"></span><b>TL-103</b> Sweater</span><span>Size range · MOQ</span></div>
-        </div>
-        <svg class="thread-svg" width="150" height="90" viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M4 80 C40 20 70 95 104 30 C120 2 138 14 146 8" fill="none" stroke="#c9a227" stroke-width="1.6"/>
-          <path d="M4 88 C44 34 76 100 110 40" fill="none" stroke="#e8cd6a" stroke-width="1" opacity=".7"/>
-        </svg>
-      </div>
-    </div>
+    <span class="lbl">In this issue</span>
+    <a href="#pack">The Season Pack</a><span class="sep">·</span>
+    <a href="#departments">Departments</a><span class="sep">·</span>
+    <a href="#process">How It Works</a><span class="sep">·</span>
+    <a href="#pilot">The Pilot</a><span class="sep">·</span>
+    <a href="#faq">Questions</a>
   </div>
-</header>
+</div>
 
 <section class="wrap rv" id="pack">
-  <div class="sec-head">
-    <div class="sec-num">The Season Pack</div>
-    <h2>What a Season Pack contains</h2>
-    <p class="sub">Not inspiration alone — a pack your buying team can cost, compare and order from.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><span class="idx">No. 1</span><h3>Visual moodboard</h3><p>A real image board for the season's theme: silhouettes, details, prints and styling direction, built around your brand's handwriting.</p><div class="dots"><i style="background:#0c3b2e"></i><i style="background:#c9a227"></i><i style="background:#7a9b76"></i></div></div>
-    <div class="card"><span class="idx">No. 2</span><h3>Colour palette with codes</h3><p>Every colour named and coded in Pantone and Coloro, so your mills and makers match it exactly, anywhere in the world.</p><div class="dots"><i style="background:#a4553f"></i><i style="background:#33566e"></i><i style="background:#e8cd6a"></i></div></div>
-    <div class="card"><span class="idx">No. 3</span><h3>Fabric direction</h3><p>Composition, weight and finish for every concept — with sourcing options from Bangladesh and China through Radiant's own fabric network.</p><div class="dots"><i style="background:#e5d9bd"></i><i style="background:#10503d"></i><i style="background:#c9a227"></i></div></div>
-    <div class="card"><span class="idx">No. 4</span><h3>Costed line sheet</h3><p>Style numbers, flat sketches, three colourways, size range, MOQ, indicative FOB and target retail for every concept. Order-ready.</p><div class="dots"><i style="background:#5c665f"></i><i style="background:#0c3b2e"></i><i style="background:#e8cd6a"></i></div></div>
-    <div class="card"><span class="idx">No. 5</span><h3>Trend evidence</h3><p>Why each direction is coming: runway and retail signals, checked against what your customers are actually buying.</p><div class="dots"><i style="background:#7a9b76"></i><i style="background:#a4553f"></i><i style="background:#33566e"></i></div></div>
-    <div class="card"><span class="idx">No. 6</span><h3>Season-calendar check</h3><p>We match your buying calendar first. A board that arrives after your purchasing closes is worthless — ours never does.</p><div class="dots"><i style="background:#c9a227"></i><i style="background:#e5d9bd"></i><i style="background:#10503d"></i></div></div>
-  </div>
-</section>
-
-<section class="wrap dept rv" id="departments">
-  <div class="sec-head">
-    <div class="sec-num">Departments</div>
-    <h2>Every department, one pack</h2>
-    <p class="sub">Radiant Sourcing is strongest in woven, and every pack covers your full range.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div class="dept-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20 L9 5 h6 l5 15"/><path d="M7.5 13 h9"/></svg></div>
-      <h3>Woven</h3><p>Dresses, shirts, tops and bottoms — our home ground, with costing from our own factory network.</p>
-    </div>
-    <div class="card">
-      <div class="dept-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8 c3-2.4 6-2.4 9 0 s6 2.4 9 0"/><path d="M3 13 c3-2.4 6-2.4 9 0 s6 2.4 9 0"/><path d="M3 18 c3-2.4 6-2.4 9 0 s6 2.4 9 0"/></svg></div>
-      <h3>Knit</h3><p>Jersey, fleece and essentials, trended and costed alongside the woven story so the range hangs together.</p>
-    </div>
-    <div class="card">
-      <div class="dept-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="15" r="5.5"/><path d="M13 10.5 L21 3"/><path d="M15.5 12 L20 17.5"/></svg></div>
-      <h3>Sweater</h3><p>Gauge, yarn and stitch direction for the season, with realistic Dhaka production costing.</p>
-    </div>
+  <div class="sec-head"><span class="no">No. 1</span><h2>Inside the Season Pack</h2><p>Not inspiration alone — a pack your buying team can cost, compare and order from.</p></div>
+  <div class="figs">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" alt="Street style photograph">
+      <figcaption><span class="figno">Fig. 01</span><h3>Visual moodboard</h3><p>A real image board for the season's theme: silhouettes, details, prints and styling direction, built around your brand's handwriting.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="Editorial fashion photograph in strong colour">
+      <figcaption><span class="figno">Fig. 02</span><h3>Colour palette, with codes</h3><p>Every colour named and coded in Pantone and Coloro, so your mills and makers match it exactly, anywhere in the world.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop" alt="Atelier fabric photograph">
+      <figcaption><span class="figno">Fig. 03</span><h3>Fabric direction</h3><p>Composition, weight and finish for every concept — with sourcing options from Bangladesh and China through Radiant's own fabric network.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=800&auto=format&fit=crop" alt="Garment rail photograph">
+      <figcaption><span class="figno">Fig. 04</span><h3>Costed line sheet</h3><p>Style numbers, flat sketches, three colourways, size range, MOQ, indicative FOB and target retail for every concept. Order-ready.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Retail shopping photograph">
+      <figcaption><span class="figno">Fig. 05</span><h3>Trend evidence</h3><p>Why each direction is coming: runway and retail signals, checked against what your customers are actually buying.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Clothing store interior photograph">
+      <figcaption><span class="figno">Fig. 06</span><h3>Season-calendar check</h3><p>We match your buying calendar first. A board that arrives after your purchasing closes is worthless — ours never does.</p></figcaption>
+    </figure>
   </div>
 </section>
 
-<div class="band weave rv" id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">The Process</div>
-      <h2>How it works</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><b>01</b><p>You share your current range and your season calendar. That is all we need to start.</p></div>
-      <div class="step"><b>02</b><p>Our trend team analyses your brand against the coming season's colours, silhouettes and fabrics.</p></div>
-      <div class="step"><b>03</b><p>Your pack arrives within seven days of the brief — moodboard, palette, fabrics and the costed line sheet.</p></div>
-      <div class="step"><b>04</b><p>Place a production order and the pack fee comes off it in full. The catalogue pays for itself.</p></div>
-    </div>
-  </div>
+<div class="note wrap rv">
+  <div class="lbl">The Editor's Note</div>
+  <blockquote>&ldquo;A season is not a guess. It is a board, a palette and a costing — agreed before the buying window opens.&rdquo;</blockquote>
+  <div class="sig">The TrendLoom Studio · Dhaka</div>
 </div>
 
-<section class="wrap rv" id="pilot">
-  <div class="sec-head">
-    <div class="sec-num">The Pilot</div>
-    <h2>The pilot pack</h2>
+<section class="wrap rv" id="departments">
+  <div class="sec-head"><span class="no">No. 2</span><h2>Every department, one pack</h2><p>Radiant Sourcing is strongest in woven — and every pack covers your full range.</p></div>
+  <div class="depts">
+    <div class="dept">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800&auto=format&fit=crop" alt="Woven dress editorial photograph">
+        <figcaption><span class="d-no">i.</span><h3>Woven</h3><p>Dresses, shirts, tops and bottoms — our home ground, costed from our own factory network.</p></figcaption>
+      </figure>
+    </div>
+    <div class="dept">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop" alt="Knit jersey t-shirt photograph">
+        <figcaption><span class="d-no">ii.</span><h3>Knit</h3><p>Jersey, fleece and essentials, trended and costed alongside the woven story so the range hangs together.</p></figcaption>
+      </figure>
+    </div>
+    <div class="dept">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=800&auto=format&fit=crop" alt="Sweaters and knitwear on a rail">
+        <figcaption><span class="d-no">iii.</span><h3>Sweater</h3><p>Gauge, yarn and stitch direction for the season, with realistic Dhaka production costing.</p></figcaption>
+      </figure>
+    </div>
   </div>
-  <div class="price">
-    <div class="price-inner">
+</section>
+
+<section class="wrap rv" id="process">
+  <div class="sec-head"><span class="no">No. 3</span><h2>How it works</h2><p>Four steps, from your range to a pack you can order from — inside a week.</p></div>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Share the range</h3><p>You share your current range and your season calendar. That is all we need to start.</p></div>
+    <div class="step"><b>02</b><h3>We read the season</h3><p>Our trend team analyses your brand against the coming season's colours, silhouettes and fabrics.</p></div>
+    <div class="step"><b>03</b><h3>The pack arrives</h3><p>Your pack arrives within seven days of the brief — moodboard, palette, fabrics and the costed line sheet.</p></div>
+    <div class="step"><b>04</b><h3>The fee returns</h3><p>Place a production order and the pack fee comes off it in full. The catalogue pays for itself.</p></div>
+  </div>
+</section>
+
+<div class="pilot rv" id="pilot">
+  <div class="wrap">
+    <div>
+      <span class="kicker">No. 4 — The Pilot</span>
+      <h2>Judge the quality first.</h2>
+      <p>Before you commit, ask for the free preview: three concepts from your next season's pack. If you proceed, the pilot fee is <strong>100% credited against your first production order</strong> with Radiant Sourcing — the catalogue pays for itself. Your pack arrives within seven days of the brief.</p>
+      <p>Pilot enquiries are handled personally — write to Radiant Sourcing Limited, Uttara, Dhaka, and mention TrendLoom.</p>
+    </div>
+    <div class="pricebox">
       <div class="lbl">Pilot Pack</div>
       <div class="amt">$750 – $1,200</div>
       <div class="per">One season · One brand · The full pack</div>
-      <p>One season, one brand, the full pack. <strong>100% credited against your first production order</strong> with Radiant Sourcing. Before you commit, ask for the free preview: three concepts from your next season's pack, so you can judge the quality first. Pilot enquiries are handled personally — write to Radiant Sourcing Limited, Uttara, Dhaka, and mention TrendLoom.</p>
+      <a class="cta" href="#faq">Request the free preview</a>
+    </div>
+  </div>
+</div>
+
+<section class="wrap rv" id="faq">
+  <div class="sec-head"><span class="no">No. 5</span><h2>Questions, answered</h2><p>The things buying teams ask us first.</p></div>
+  <div class="faq">
+    <div class="qa">
+      <h3><span class="qno">Q.1</span>What exactly do we receive?</h3>
+      <p>The full Season Pack: a visual moodboard, a Pantone- and Coloro-coded colour palette, fabric direction, a costed line sheet — style numbers, flat sketches, three colourways, size range, MOQ, indicative FOB and target retail — plus the trend evidence behind it and a check against your season calendar.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="qno">Q.2</span>How long does a pack take?</h3>
+      <p>Your pack arrives <strong>within seven days of the brief</strong>. We start from your current range and your season calendar — that is all we need.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="qno">Q.3</span>What does the pilot cost — and what happens to the fee?</h3>
+      <p>The pilot pack is <strong>$750 – $1,200</strong> for one season and one brand. The fee is <strong>100% credited against your first production order</strong> with Radiant Sourcing — place the order, and the pack has cost you nothing.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="qno">Q.4</span>Can we judge the quality before paying anything?</h3>
+      <p>Yes. Ask for the <strong>free 3-concept preview</strong> — three concepts from your next season's pack, prepared for your brand, so you can judge the quality first.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="qno">Q.5</span>Which departments are covered?</h3>
+      <p>Your full range in one pack: <strong>woven, knit and sweater</strong>. Radiant Sourcing is strongest in woven, and the knit and sweater stories are trended and costed alongside it so the range hangs together.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="qno">Q.6</span>When should we start?</h3>
+      <p>Before your buying window opens. Every pack begins with a season-calendar check — a board that arrives after your purchasing closes is worthless, so the pack is timed to your calendar, not ours.</p>
     </div>
   </div>
 </section>
 
-<footer class="weave">
-  <div class="wrap">
-    <div class="logo">Trend<span>Loom</span></div>
-    <div class="rule"></div>
-    <p>A season-planning service by Radiant Sourcing Limited, Uttara, Dhaka, Bangladesh.<br>Soft launch — full site coming soon.</p>
+<div class="closing wrap rv">
+  <span class="kicker">Begin with the preview</span>
+  <h2>See your next season, <em class="serif" style="color:var(--gold)">before it happens.</em></h2>
+  <p>Three concepts from your next season's pack — free, and prepared for your brand alone.</p>
+  <div class="cta-row">
+    <a class="cta" href="#pilot">Get a free 3-concept preview</a>
+    <span class="cta-note">Moodboard · Palette · Fabrics · Costed line sheet</span>
   </div>
+</div>
+
+<footer>
+  <div class="wordmark">Trend<b>Loom</b></div>
+  <div class="rule"></div>
+  <p>A season-planning service by Radiant Sourcing Limited, Uttara, Dhaka, Bangladesh.<br>Soft launch — full site coming soon.</p>
 </footer>
 
 <script>
