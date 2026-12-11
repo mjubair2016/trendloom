@@ -7,7 +7,7 @@
 <meta name="description" content="TrendLoom prepares next season's visual moodboard, Pantone palette, fabric direction and costed line sheet for fashion brands — timed to your buying calendar, made in Dhaka by Radiant Sourcing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{--green:#0c3b2e;--green-deep:#07271e;--gold:#c9a227;--gold-light:#e8cd6a;--cream:#f7f3ea;--paper:#fffdf7;--ink:#1d2420;--mut:#5c665f;--line:#ddd5bd}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -292,10 +292,101 @@
   footer .contact a:hover{color:var(--txt)}
   footer .contact .sep{color:var(--mut-l)}
   a:focus-visible,.cta:focus-visible{outline-color:var(--gold-light)}
+
+  /* ===== Moodboard hero layer (Boss, 11 Dec 2026): front must show what we sell —
+         a real moodboard collage; main photo replaced (pale rail on white did not
+         match dark green + gold) with warm golden garment rail, portrait crop.
+         Annotations are the only new text; offer/prices/contact unchanged. ===== */
+  .cover-photo{overflow:visible}
+  .cover-photo::before{display:none}
+  .mb-board{position:absolute;inset:0;border:1px solid rgba(232,205,106,.35);border-radius:22px;
+    background:radial-gradient(520px 300px at 80% 0%,rgba(201,162,39,.16),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(247,243,234,.025) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,rgba(247,243,234,.025) 0 1px,transparent 1px 6px),
+    linear-gradient(160deg,#114636,#07271e 75%);
+    box-shadow:0 34px 64px -26px rgba(0,0,0,.75);overflow:hidden}
+  .mb-board img{position:absolute;left:auto;top:auto;right:auto;bottom:auto;object-fit:cover;display:block;animation:none}
+  .cover-photo .mb-main{left:5%;top:9%;width:62%;height:74%;border-radius:170px 170px 14px 14px;
+    border:1px solid rgba(232,205,106,.65);box-shadow:0 24px 44px -18px rgba(0,0,0,.7)}
+  .cover-photo .mb-pol{border-radius:6px;border:6px solid #f7f3ea;border-bottom-width:22px;border-radius:4px;
+    box-shadow:0 18px 34px -14px rgba(0,0,0,.7);transform:rotate(var(--r,0deg));
+    animation:mbfloat 7s ease-in-out infinite alternate}
+  .cover-photo .mb-pol-a{right:4%;top:7%;width:34%;height:38%;--r:3deg}
+  .cover-photo .mb-pol-b{right:7%;bottom:16%;width:30%;height:30%;--r:-3deg;animation-delay:-2.5s}
+  .cover-photo .mb-yarn{left:4%;bottom:5%;width:26%;height:22%;border-radius:12px;--r:-2deg;
+    border:1px solid rgba(232,205,106,.55);box-shadow:0 16px 30px -14px rgba(0,0,0,.7);
+    transform:rotate(var(--r));animation:mbfloat 8s ease-in-out infinite alternate;animation-delay:-4s}
+  @keyframes mbfloat{from{transform:rotate(var(--r,0deg)) translateY(0)}to{transform:rotate(var(--r,0deg)) translateY(-7px)}}
+  .mb-tape{position:absolute;width:96px;height:24px;background:rgba(232,205,106,.55);
+    box-shadow:0 2px 6px rgba(0,0,0,.25);backdrop-filter:blur(1px);z-index:3}
+  .mb-tape-1{left:12%;top:7.5%;transform:rotate(-7deg)}
+  .mb-tape-2{right:6%;top:4.5%;transform:rotate(9deg);width:76px}
+  .mb-pin{position:absolute;width:13px;height:13px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 35% 30%,#f3df9a,var(--gold) 65%,#8a6d12);
+    box-shadow:0 3px 6px rgba(0,0,0,.5)}
+  .mb-pin-1{left:44%;top:5%}.mb-pin-2{right:19%;bottom:13%}
+  .mb-note{position:absolute;z-index:4;font-family:'Caveat','Fraunces',cursive;font-weight:600;
+    color:var(--gold-light);text-shadow:0 2px 8px rgba(0,0,0,.65);line-height:1.1}
+  .mb-note-season{left:7%;top:2%;font-size:27px;transform:rotate(-3deg)}
+  .mb-note-drop{right:6%;top:47%;font-size:23px;transform:rotate(2deg)}
+  .mb-note-dept{left:31%;bottom:3.6%;font-size:23px;transform:rotate(-1.5deg)}
+  .mb-palette{position:absolute;left:34%;bottom:8.5%;z-index:4;display:flex;gap:6px;
+    background:rgba(4,21,15,.72);border:1px solid rgba(232,205,106,.45);border-radius:12px;
+    padding:8px 10px;backdrop-filter:blur(4px)}
+  .mb-chip{text-align:center}
+  .mb-chip i{display:block;width:30px;height:34px;border-radius:6px;border:1px solid rgba(247,243,234,.35)}
+  .mb-chip span{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut-l);max-width:38px;line-height:1.25}
+  .mb-fabrics{position:absolute;right:4%;bottom:3.5%;z-index:4;display:flex;gap:6px}
+  .mb-fab{width:34px;height:44px;border-radius:5px;border:1px solid rgba(232,205,106,.5);
+    box-shadow:0 8px 16px -8px rgba(0,0,0,.7);transform:rotate(var(--r,0deg))}
+  .mb-fab-knit{--r:-5deg;background:repeating-linear-gradient(90deg,#c9a227 0 4px,#a8841c 4px 8px)}
+  .mb-fab-woven{--r:2deg;background:repeating-linear-gradient(0deg,rgba(247,243,234,.25) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(247,243,234,.25) 0 2px,transparent 2px 5px),#155e63}
+  .mb-fab-sweater{--r:6deg;background:repeating-linear-gradient(45deg,#e8e0cc 0 5px,#cfc2a4 5px 10px)}
+  @media(max-width:900px){.cover-photo{min-height:500px}}
+  @media(max-width:560px){
+    .cover-photo{min-height:460px}
+    .cover-photo .mb-main{width:66%;height:70%}
+    .mb-note-season{font-size:22px}.mb-note-drop{font-size:19px;top:45%}.mb-note-dept{font-size:19px;left:30%}
+    .mb-palette{left:30%;bottom:9%;padding:6px 7px;gap:4px}
+    .mb-chip i{width:22px;height:26px}.mb-chip span{font-size:7.5px;max-width:30px}
+    .mb-fab{width:26px;height:36px}
+    .mb-tape{width:64px;height:18px}
+  }
+  @media (prefers-reduced-motion: reduce){.mb-pol,.mb-yarn{animation:none}}
+
+  /* ===== Hero QA fix layer (11 Dec 2026, independent QA of preview) =====
+     Root cause of mobile left-edge clipping: the hero is <div class="cover wrap">
+     and .cover{padding:44px 0 0} is defined AFTER .wrap{padding:0 28px} with
+     equal specificity, so the 28px side padding was overridden to 0. Desktop
+     hid it behind max-width centering margins; at 390px all hero text sat
+     flush to (and visually clipped at) the viewport edges. Restore the side
+     padding on the hero specifically; overflow-x:clip is only a guard. */
+  html,body{overflow-x:clip}
+  .cover.wrap{padding:44px 28px 0}
+  /* kicker pill was stretched to full column width by flex align-items */
+  .cover-text .kicker{align-self:flex-start}
+  /* palette labels: fixed chip width so long names (Luminous Blue / Aqua
+     Splash) wrap inside their own chip instead of colliding with neighbours */
+  .mb-palette{gap:5px;bottom:9.5%}
+  .mb-chip{width:46px;flex:0 0 auto}
+  .mb-chip i{width:34px;margin:0 auto}
+  .mb-chip span{max-width:none;font-size:8px;letter-spacing:.3px;overflow-wrap:break-word}
+  /* dept annotation clear of the fabric swatches */
+  .mb-note-dept{left:28%}
+  @media(max-width:560px){
+    .cover.wrap{padding:32px 20px 0}
+    .cover-meta{font-size:10.5px;letter-spacing:2px}
+    .cover-text .kicker{font-size:10.5px;letter-spacing:2.2px;padding:6px 13px}
+    .mb-palette{left:24%;bottom:12%;padding:6px 7px;gap:4px}
+    .mb-chip{width:40px}
+    .mb-chip i{width:24px;height:27px}
+    .mb-chip span{font-size:7px;letter-spacing:0}
+    .mb-note-dept{left:29%;font-size:18px}
+  }
 </style>
 </head>
 <body>
-<!-- TrendLoom GREEN-FEEL PREVIEW (not live) — dark green + gold background, Boss 11 Dec 2026 -->
+<!-- TrendLoom MOODBOARD-HERO PREVIEW (not live) — moodboard collage hero + new main photo, Boss 11 Dec 2026 -->
 <!-- TrendLoom — contact email + LinkedIn + Logo Option 2 (needle-and-thread) + CTA mailto, Boss-approved 11 Dec 2026 -->
 
 <div class="mast">
@@ -313,7 +404,31 @@
   <div class="cover-meta"><span>Vol. 01 — SS27 High Summer</span><span>Next season, visualised &amp; costed</span></div>
   <div class="cover-grid">
     <figure class="cover-photo">
-      <img fetchpriority="high" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1100&auto=format&fit=crop" alt="Fashion editorial photograph">
+      <div class="mb-board" role="img" aria-label="SS27 moodboard collage: garment rail, woven dress, knitwear, yarn, colour palette and fabric swatches">
+        <img class="mb-main" fetchpriority="high" src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=900&h=1150&auto=format&fit=crop" alt="Garment rail in warm golden evening light">
+        <img class="mb-pol mb-pol-a" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=500&h=560&auto=format&fit=crop" alt="Floral woven dress by the sea">
+        <img class="mb-pol mb-pol-b" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=500&h=480&auto=format&fit=crop" alt="Neutral knitwear hanging on a rail">
+        <img class="mb-yarn" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=500&h=380&auto=format&fit=crop" alt="Balls of coloured knitting yarn">
+        <span class="mb-tape mb-tape-1" aria-hidden="true"></span>
+        <span class="mb-tape mb-tape-2" aria-hidden="true"></span>
+        <span class="mb-pin mb-pin-1" aria-hidden="true"></span>
+        <span class="mb-pin mb-pin-2" aria-hidden="true"></span>
+        <span class="mb-note mb-note-season">SS27 · High Summer</span>
+        <span class="mb-note mb-note-drop">&#8592; drop shoulder</span>
+        <div class="mb-palette" aria-label="SS27 colour palette">
+          <div class="mb-chip"><i style="background:#2e5fa3"></i><span>Luminous Blue</span></div>
+          <div class="mb-chip"><i style="background:#7fd1c8"></i><span>Aqua Splash</span></div>
+          <div class="mb-chip"><i style="background:#f0e6cf"></i><span>Ecru</span></div>
+          <div class="mb-chip"><i style="background:#0c3b2e"></i><span>Deep Green</span></div>
+          <div class="mb-chip"><i style="background:#c9a227"></i><span>Gold</span></div>
+        </div>
+        <div class="mb-fabrics" aria-hidden="true">
+          <span class="mb-fab mb-fab-knit"></span>
+          <span class="mb-fab mb-fab-woven"></span>
+          <span class="mb-fab mb-fab-sweater"></span>
+        </div>
+        <span class="mb-note mb-note-dept">knit / woven / sweater</span>
+      </div>
       <figcaption>Cover — the season, before it happens</figcaption>
     </figure>
     <div class="cover-text">
