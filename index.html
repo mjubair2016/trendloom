@@ -150,9 +150,152 @@
   .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
+
+  /* ===== Enhancement layer (Boss refs 11 Dec 2026): AURORA premium cards/trust strip,
+         ChicWove warm hero + pill, Revone bold hero rhythm, StyleHub card rhythm;
+         motion ideas: Magic UI marquee/border-beam, Motion Primitives in-view/text-effect,
+         Aceternity card-spotlight — reimplemented vanilla, no library ===== */
+  :root{--shadow:0 18px 44px -18px rgba(7,39,30,.28);--ease:cubic-bezier(.22,1,.36,1)}
+  body{background:radial-gradient(1100px 520px at 85% -80px,rgba(201,162,39,.14),transparent 60%),radial-gradient(900px 480px at -10% 22%,rgba(12,59,46,.08),transparent 55%),var(--cream)}
+  a:focus-visible,.cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:60}
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  nav a{position:relative;padding:2px 0;transition:color .3s}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  /* hero: arch frame (ChicWove circle / AURORA rounded premium), gold offset ring, slow zoom */
+  .cover-photo{border-radius:230px 230px 14px 14px;overflow:visible}
+  .cover-photo::before{content:"";position:absolute;inset:-14px -14px auto auto;width:72%;height:72%;border:1px solid rgba(201,162,39,.65);border-radius:230px 230px 14px 14px;z-index:0;pointer-events:none}
+  .cover-photo img{border-radius:230px 230px 14px 14px;box-shadow:var(--shadow);animation:kenburns 22s var(--ease) infinite alternate;will-change:transform}
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+  .cover-photo figcaption{bottom:-30px}
+  h1 .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(1.2deg);animation:wordin .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
+  @keyframes wordin{to{opacity:1;transform:none}}
+  .kicker{display:inline-block;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:6px 16px;background:rgba(255,253,247,.65)}
+  .pilot .kicker{background:rgba(255,253,247,.06)}
+  .cta{position:relative;overflow:hidden;transition:background .3s,transform .3s var(--ease),box-shadow .3s}
+  .cta::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+  .cta:hover{box-shadow:0 14px 30px -12px rgba(7,39,30,.5)}
+  .cta:hover::after{left:130%}
+  /* contents strip -> floating trust pill card (AURORA / ChicWove) */
+  .contents{border:none;margin-top:96px}
+  .contents .wrap{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 28px;justify-content:center}
+  /* marquee (Magic UI idea, decorative duplicate of existing phrase) */
+  .marquee{overflow:hidden;margin-top:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee .track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee span{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:17px;color:var(--mut);padding-right:14px;white-space:nowrap}
+  .marquee b{color:var(--gold);font-weight:400;padding-right:14px}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  /* cards (AURORA best-seller / StyleHub category rhythm) */
+  .figs figure,.dept{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 20px;box-shadow:0 6px 22px -14px rgba(7,39,30,.25);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s}
+  .figs figure:hover,.dept:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(201,162,39,.7)}
+  .figs figure img,.dept figure img{border-radius:10px;transition:transform .8s var(--ease)}
+  .figs figure:hover img,.dept:hover img{transform:scale(1.035)}
+  .dept figure{margin:0}
+  /* stagger reveal (Motion Primitives in-view) */
+  .rv2{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+  .rv2.in{opacity:1;transform:none}
+  .step{transition:background .4s}
+  .step:hover{background:rgba(255,253,247,.7)}
+  .step b{transition:transform .5s var(--ease)}
+  .step:hover b{transform:translateY(-3px)}
+  .qa{transition:background .4s,padding-left .4s var(--ease)}
+  .qa:hover{background:rgba(255,253,247,.65);padding-left:14px}
+  .note blockquote{background:linear-gradient(100deg,var(--green) 30%,var(--gold) 50%,var(--green) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+  /* pilot: spotlight + border beam */
+  .pilot{position:relative;overflow:hidden}
+  .pilot::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,70%) var(--my,30%),rgba(232,205,106,.16),transparent 65%);pointer-events:none}
+  .pricebox{position:relative;border-radius:18px;background:rgba(255,253,247,.03)}
+  .pricebox::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--gold-light) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 5s linear infinite;pointer-events:none}
+  @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+  @keyframes beam{to{--a:360deg}}
+  .closing h2 em{font-style:italic}
+  @media(max-width:760px){.cover-photo{border-radius:150px 150px 12px 12px}.cover-photo img{border-radius:150px 150px 12px 12px}.contents .wrap{padding:16px 18px}}
+  @media (prefers-reduced-motion: reduce){
+    .cover-photo img,h1 .w,.marquee .track,.note blockquote,.pricebox::before{animation:none}
+    h1 .w,.rv2{opacity:1;transform:none;transition:none}
+    .marquee{display:none}
+    .figs figure,.dept,.cta{transition:none}
+  }
+
+  /* ===== Green-feel layer (Boss, 11 Dec 2026): white/cream background replaced by
+         brand dark green + gold; text cream, small gold text lifted to gold-light
+         for WCAG AA contrast. Motion/polish layer above unchanged. ===== */
+  :root{--g0:#04150f;--g1:#07271e;--g2:#0c3b2e;--g3:#114636;--card1:#154a3a;--card2:#0f3d30;--txt:#f7f3ea;--mut-l:#c3d2c6;--line-g:rgba(232,205,106,.22)}
+  body{color:var(--txt);background:
+    radial-gradient(1100px 560px at 85% -80px,rgba(201,162,39,.20),transparent 60%),
+    radial-gradient(900px 520px at -10% 18%,rgba(26,82,64,.55),transparent 55%),
+    radial-gradient(1000px 600px at 110% 62%,rgba(201,162,39,.10),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(247,243,234,.016) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,rgba(247,243,234,.016) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,var(--g1) 0%,var(--g2) 34%,var(--g1) 68%,var(--g0) 100%)}
+  .rule{background:var(--gold);opacity:.55}
+  .mast{border-bottom:3px double rgba(232,205,106,.65)}
+  .mast .side{color:var(--mut-l)}
+  .wordmark{color:var(--txt)}
+  .wordmark-img{border:1px solid rgba(232,205,106,.75);box-shadow:0 0 0 6px rgba(201,162,39,.08),0 18px 44px -18px rgba(0,0,0,.65)}
+  nav{background:rgba(7,39,30,.88);border-bottom:1px solid var(--line-g)}
+  nav a{color:var(--txt)}
+  nav a:hover{color:var(--gold-light)}
+  .cover-meta{color:var(--mut-l)}
+  .cover-photo figcaption{color:var(--mut-l)}
+  .cover-photo img{box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+  .kicker{color:var(--gold-light);border-color:rgba(232,205,106,.55);background:rgba(201,162,39,.10)}
+  h1{color:var(--txt)}
+  h1 em{color:var(--gold-light)}
+  .standfirst{color:#d8e2d4}
+  .byline{border-top:1px solid var(--line-g);color:var(--mut-l)}
+  .cta{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--g1);border:1px solid rgba(232,205,106,.8)}
+  .cta:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));box-shadow:0 16px 34px -14px rgba(201,162,39,.55)}
+  .cta-note{color:var(--mut-l)}
+  .contents .wrap{background:linear-gradient(135deg,rgba(21,74,58,.92),rgba(12,59,46,.92));border:1px solid var(--line-g);box-shadow:0 22px 48px -22px rgba(0,0,0,.7)}
+  .contents .lbl{color:var(--gold-light)}
+  .contents a{color:var(--txt)}
+  .contents a:hover{color:var(--gold-light)}
+  .contents .sep{color:var(--mut-l)}
+  .marquee span{color:var(--mut-l)}
+  .marquee b{color:var(--gold-light)}
+  .sec-head{border-bottom:1px solid rgba(247,243,234,.28)}
+  .sec-head .no{color:var(--gold-light)}
+  h2{color:var(--txt)}
+  .sec-head p{color:var(--mut-l)}
+  .figs figure,.dept{background:linear-gradient(165deg,var(--card1),var(--card2));border:1px solid var(--line-g);box-shadow:0 14px 34px -18px rgba(0,0,0,.65)}
+  .figs figure:hover,.dept:hover{border-color:rgba(232,205,106,.75);box-shadow:0 26px 50px -22px rgba(0,0,0,.75)}
+  figcaption .figno{color:var(--gold-light)}
+  figcaption h3,.dept h3{color:var(--txt)}
+  figcaption p,.dept p{color:var(--mut-l)}
+  .dept .d-no{color:var(--gold-light)}
+  .note{border-top:3px double rgba(232,205,106,.65);border-bottom:1px solid var(--line-g);background:radial-gradient(640px 300px at 50% 0%,rgba(201,162,39,.14),transparent 65%)}
+  .note .lbl{color:var(--gold-light)}
+  .note blockquote{background:linear-gradient(100deg,var(--txt) 30%,var(--gold-light) 50%,var(--txt) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .note .sig{color:var(--mut-l)}
+  .steps{border-top:1px solid rgba(247,243,234,.28)}
+  .step{border-left:1px solid var(--line-g)}
+  .step:hover{background:rgba(247,243,234,.05)}
+  .step b{color:var(--gold-light)}
+  .step h3{color:var(--txt)}
+  .step p{color:var(--mut-l)}
+  .pilot{background:radial-gradient(900px 480px at 85% 0%,rgba(201,162,39,.16),transparent 60%),linear-gradient(180deg,var(--g0),var(--g1));border-top:1px solid var(--line-g);border-bottom:1px solid var(--line-g)}
+  .faq{border-top:1px solid rgba(247,243,234,.28)}
+  .qa{border-bottom:1px solid var(--line-g)}
+  .qa:hover{background:rgba(247,243,234,.05)}
+  .qa h3{color:var(--txt)}
+  .qa h3 .qno{color:var(--gold-light)}
+  .qa p{color:var(--mut-l)}
+  .qa p strong{color:var(--gold-light)}
+  .closing{border-top:3px double rgba(232,205,106,.65)}
+  .closing p{color:var(--mut-l)}
+  footer p{color:var(--mut-l)}
+  footer .contact a{color:var(--gold-light)}
+  footer .contact a:hover{color:var(--txt)}
+  footer .contact .sep{color:var(--mut-l)}
+  a:focus-visible,.cta:focus-visible{outline-color:var(--gold-light)}
 </style>
 </head>
 <body>
+<!-- TrendLoom GREEN-FEEL PREVIEW (not live) — dark green + gold background, Boss 11 Dec 2026 -->
 <!-- TrendLoom — contact email + LinkedIn + Logo Option 2 (needle-and-thread) + CTA mailto, Boss-approved 11 Dec 2026 -->
 
 <div class="mast">
@@ -170,7 +313,7 @@
   <div class="cover-meta"><span>Vol. 01 — SS27 High Summer</span><span>Next season, visualised &amp; costed</span></div>
   <div class="cover-grid">
     <figure class="cover-photo">
-      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1100&auto=format&fit=crop" alt="Fashion editorial photograph">
+      <img fetchpriority="high" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1100&auto=format&fit=crop" alt="Fashion editorial photograph">
       <figcaption>Cover — the season, before it happens</figcaption>
     </figure>
     <div class="cover-text">
@@ -201,27 +344,27 @@
   <div class="sec-head"><span class="no">No. 1</span><h2>Inside the Season Pack</h2><p>Not inspiration alone — a pack your buying team can cost, compare and order from.</p></div>
   <div class="figs">
     <figure>
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" alt="Street style photograph">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" alt="Street style photograph">
       <figcaption><span class="figno">Fig. 01</span><h3>Visual moodboard</h3><p>A real image board for the season's theme: silhouettes, details, prints and styling direction, built around your brand's handwriting.</p></figcaption>
     </figure>
     <figure>
-      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="Editorial fashion photograph in strong colour">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="Editorial fashion photograph in strong colour">
       <figcaption><span class="figno">Fig. 02</span><h3>Colour palette, with codes</h3><p>Every colour named and coded in Pantone and Coloro, so your mills and makers match it exactly, anywhere in the world.</p></figcaption>
     </figure>
     <figure>
-      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop" alt="Atelier fabric photograph">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop" alt="Atelier fabric photograph">
       <figcaption><span class="figno">Fig. 03</span><h3>Fabric direction</h3><p>Composition, weight and finish for every concept — with sourcing options from Bangladesh and China through Radiant's own fabric network.</p></figcaption>
     </figure>
     <figure>
-      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=800&auto=format&fit=crop" alt="Garment rail photograph">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=800&auto=format&fit=crop" alt="Garment rail photograph">
       <figcaption><span class="figno">Fig. 04</span><h3>Costed line sheet</h3><p>Style numbers, flat sketches, three colourways, size range, MOQ, indicative FOB and target retail for every concept. Order-ready.</p></figcaption>
     </figure>
     <figure>
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Retail shopping photograph">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Retail shopping photograph">
       <figcaption><span class="figno">Fig. 05</span><h3>Trend evidence</h3><p>Why each direction is coming: runway and retail signals, checked against what your customers are actually buying.</p></figcaption>
     </figure>
     <figure>
-      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Clothing store interior photograph">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Clothing store interior photograph">
       <figcaption><span class="figno">Fig. 06</span><h3>Season-calendar check</h3><p>We match your buying calendar first. A board that arrives after your purchasing closes is worthless — ours never does.</p></figcaption>
     </figure>
   </div>
@@ -238,19 +381,19 @@
   <div class="depts">
     <div class="dept">
       <figure>
-        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800&auto=format&fit=crop" alt="Woven dress editorial photograph">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800&auto=format&fit=crop" alt="Woven dress editorial photograph">
         <figcaption><span class="d-no">i.</span><h3>Woven</h3><p>Dresses, shirts, tops and bottoms — our home ground, costed from our own factory network.</p></figcaption>
       </figure>
     </div>
     <div class="dept">
       <figure>
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop" alt="Knit jersey t-shirt photograph">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop" alt="Knit jersey t-shirt photograph">
         <figcaption><span class="d-no">ii.</span><h3>Knit</h3><p>Jersey, fleece and essentials, trended and costed alongside the woven story so the range hangs together.</p></figcaption>
       </figure>
     </div>
     <div class="dept">
       <figure>
-        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=800&auto=format&fit=crop" alt="Sweaters and knitwear on a rail">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=800&auto=format&fit=crop" alt="Sweaters and knitwear on a rail">
         <figcaption><span class="d-no">iii.</span><h3>Sweater</h3><p>Gauge, yarn and stitch direction for the season, with realistic Dhaka production costing.</p></figcaption>
       </figure>
     </div>
@@ -341,6 +484,70 @@
     },{threshold:.08});
     els.forEach(function(e){ io.observe(e); });
   })();
+</script>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* scroll progress (Motion Primitives) */
+  var bar=document.createElement('div');bar.id='progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  /* decorative marquee: duplicate of existing cta-note phrase */
+  var contents=document.querySelector('.contents');
+  if(contents && !reduced){
+    var phrase='Moodboard \u00b7 Palette \u00b7 Fabrics \u00b7 Costed line sheet';
+    var mq=document.createElement('div');mq.className='marquee';mq.setAttribute('aria-hidden','true');
+    var track=document.createElement('div');track.className='track';
+    for(var i=0;i<8;i++){var s=document.createElement('span');s.textContent=phrase;track.appendChild(s);var b=document.createElement('b');b.textContent='\u2726';track.appendChild(b);}
+    mq.appendChild(track);contents.after(mq);
+  }
+  /* hero word reveal, text preserved */
+  var h1=document.querySelector('h1');
+  if(h1 && !reduced){
+    h1.setAttribute('aria-label',h1.textContent.trim());
+    var idx=0;
+    (function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));}
+            else{var sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',idx++);sp.setAttribute('aria-hidden','true');sp.textContent=part;frag.appendChild(sp);}
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1){ wrap(n); }
+      });
+    })(h1);
+  }
+  /* stagger reveal */
+  var groups=['.figs figure','.dept','.step','.qa'];
+  var els=[];
+  groups.forEach(function(sel){document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv2');e.style.setProperty('--d',i%4);els.push(e);});});
+  if(reduced || !('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  }
+  /* pilot spotlight */
+  var pilot=document.querySelector('.pilot');
+  if(pilot && !reduced){
+    pilot.addEventListener('pointermove',function(ev){
+      var r=pilot.getBoundingClientRect();
+      pilot.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');
+      pilot.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');
+    });
+  }
+  /* progress + gentle hero parallax, rAF-throttled */
+  var cover=document.querySelector('.cover-photo img'), ticking=false;
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    if(cover && !reduced && h.scrollTop<900){cover.style.translate='0 '+(h.scrollTop*0.045)+'px';}
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  onScroll();
+})();
 </script>
 </body>
 </html>
